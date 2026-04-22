@@ -21,6 +21,7 @@
           <button class="tab active" data-view="onboarding" type="button">Intake</button>
           <button class="tab" data-view="roadmap" type="button">Paths</button>
           <button class="tab" data-view="week" type="button">Week</button>
+          <button class="tab" data-view="pods" type="button">Pod</button>
           <button class="tab" data-view="profile" type="button">Profile</button>
         </nav>
 
@@ -28,6 +29,9 @@
           <span class="label">This week</span>
           <strong id="sidebarProgress">0 of 3 done</strong>
           <div class="meter" aria-hidden="true"><span id="sidebarMeter"></span></div>
+          <div class="sidebar-badges">
+            <span id="streakBadge" class="badge">0 week streak</span>
+          </div>
         </section>
       </aside>
 
@@ -40,6 +44,7 @@
           <button id="resetButton" class="ghost-button" type="button">Reset</button>
         </header>
 
+        <!-- ONBOARDING -->
         <section id="onboarding" class="view active" aria-labelledby="viewTitle">
           <form id="intakeForm" class="intake-grid">
             <label>
@@ -76,16 +81,17 @@
             <label>
               Confidence right now
               <select id="confidence" name="confidence">
-                <option value="low">Low, I need structure</option>
-                <option value="medium">Medium, I need a push</option>
-                <option value="high">High, I need focus</option>
+                <option value="low">Low — I need structure</option>
+                <option value="medium">Medium — I need a push</option>
+                <option value="high">High — I need focus</option>
               </select>
             </label>
 
-            <button class="primary-button" type="submit">Generate paths</button>
+            <button class="primary-button full-span" type="submit">Generate paths</button>
           </form>
         </section>
 
+        <!-- ROADMAP / PATHS -->
         <section id="roadmap" class="view" aria-labelledby="viewTitle">
           <div class="section-head">
             <div>
@@ -97,30 +103,42 @@
           <div id="pathGrid" class="path-grid"></div>
         </section>
 
+        <!-- WEEKLY EXECUTION -->
         <section id="week" class="view" aria-labelledby="viewTitle">
           <div class="section-head">
             <div>
               <p class="eyebrow">Weekly execution</p>
-              <h2 id="weekHeadline">Three things that matter this week</h2>
+              <h2>Three things that matter this week</h2>
             </div>
-            <span id="streakBadge" class="badge">0 week streak</span>
+            <div class="badge-group">
+              <span id="weekBadge" class="badge badge-week">Week 1 of 4</span>
+              <span id="weekStreakBadge" class="badge">0 week streak</span>
+            </div>
           </div>
           <div id="weeklyPanel" class="weekly-panel"></div>
+          <div id="checkInPanel"></div>
           <form id="buildForm" class="build-form">
             <h3>Log proof-of-work</h3>
             <input id="buildTitle" placeholder="Built a market map for fintech internships">
-            <input id="buildLink" placeholder="Link, optional">
+            <input id="buildLink" placeholder="Link (optional)">
             <textarea id="buildNote" placeholder="What changed because you did this?"></textarea>
             <button class="primary-button" type="submit">Add to profile</button>
           </form>
         </section>
 
+        <!-- PODS -->
+        <section id="pods" class="view" aria-labelledby="viewTitle">
+          <div id="podPanel"></div>
+        </section>
+
+        <!-- PROFILE -->
         <section id="profile" class="view" aria-labelledby="viewTitle">
           <div class="profile-layout">
             <section class="profile-card">
               <span class="label">Share preview</span>
               <h2 id="profileName">Student Operator</h2>
               <p id="profileSummary">Generate a roadmap to create your profile.</p>
+              <div id="profileStats" class="profile-stats"></div>
               <div id="profileTags" class="tag-row"></div>
               <button id="copyProfileButton" class="primary-button" type="button">Copy profile text</button>
             </section>
@@ -139,4 +157,3 @@
     <script src="./app.js" type="module"></script>
   </body>
 </html>
-
