@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Campus Operator</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Campus Operator navigation">
+        <div class="brand">
+          <span class="brand-mark">CO</span>
+          <div>
+            <strong>Campus Operator</strong>
+            <span>Clarity to action</span>
+          </div>
+        </div>
+
+        <nav class="tabs" aria-label="Views">
+          <button class="tab active" data-view="onboarding" type="button">Intake</button>
+          <button class="tab" data-view="roadmap" type="button">Paths</button>
+          <button class="tab" data-view="week" type="button">Week</button>
+          <button class="tab" data-view="profile" type="button">Profile</button>
+        </nav>
+
+        <section class="status-panel">
+          <span class="label">This week</span>
+          <strong id="sidebarProgress">0 of 3 done</strong>
+          <div class="meter" aria-hidden="true"><span id="sidebarMeter"></span></div>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Student operating system</p>
+            <h1 id="viewTitle">Find the next right move</h1>
+          </div>
+          <button id="resetButton" class="ghost-button" type="button">Reset</button>
+        </header>
+
+        <section id="onboarding" class="view active" aria-labelledby="viewTitle">
+          <form id="intakeForm" class="intake-grid">
+            <label>
+              Name
+              <input id="name" name="name" placeholder="Riya Sharma" autocomplete="name">
+            </label>
+
+            <label>
+              Near-term goal
+              <select id="goal" name="goal">
+                <option value="internship">Get an internship</option>
+                <option value="portfolio">Build proof-of-work</option>
+                <option value="club">Lead a campus club</option>
+                <option value="startup">Start a project</option>
+              </select>
+            </label>
+
+            <fieldset>
+              <legend>Interests</legend>
+              <div class="chips" id="interestChips"></div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Current skills</legend>
+              <div class="chips" id="skillChips"></div>
+            </fieldset>
+
+            <label>
+              Time available weekly
+              <input id="hours" name="hours" type="range" min="3" max="20" value="7">
+              <span id="hoursValue" class="range-value">7 hours</span>
+            </label>
+
+            <label>
+              Confidence right now
+              <select id="confidence" name="confidence">
+                <option value="low">Low, I need structure</option>
+                <option value="medium">Medium, I need a push</option>
+                <option value="high">High, I need focus</option>
+              </select>
+            </label>
+
+            <button class="primary-button" type="submit">Generate paths</button>
+          </form>
+        </section>
+
+        <section id="roadmap" class="view" aria-labelledby="viewTitle">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Decision engine</p>
+              <h2>Pick one direction for the next 4 weeks</h2>
+            </div>
+            <button id="regenerateButton" class="ghost-button" type="button">Regenerate</button>
+          </div>
+          <div id="pathGrid" class="path-grid"></div>
+        </section>
+
+        <section id="week" class="view" aria-labelledby="viewTitle">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Weekly execution</p>
+              <h2 id="weekHeadline">Three things that matter this week</h2>
+            </div>
+            <span id="streakBadge" class="badge">0 week streak</span>
+          </div>
+          <div id="weeklyPanel" class="weekly-panel"></div>
+          <form id="buildForm" class="build-form">
+            <h3>Log proof-of-work</h3>
+            <input id="buildTitle" placeholder="Built a market map for fintech internships">
+            <input id="buildLink" placeholder="Link, optional">
+            <textarea id="buildNote" placeholder="What changed because you did this?"></textarea>
+            <button class="primary-button" type="submit">Add to profile</button>
+          </form>
+        </section>
+
+        <section id="profile" class="view" aria-labelledby="viewTitle">
+          <div class="profile-layout">
+            <section class="profile-card">
+              <span class="label">Share preview</span>
+              <h2 id="profileName">Student Operator</h2>
+              <p id="profileSummary">Generate a roadmap to create your profile.</p>
+              <div id="profileTags" class="tag-row"></div>
+              <button id="copyProfileButton" class="primary-button" type="button">Copy profile text</button>
+            </section>
+            <section>
+              <div class="section-head compact">
+                <h2>Build log</h2>
+                <span id="buildCount" class="badge">0 entries</span>
+              </div>
+              <div id="buildList" class="build-list"></div>
+            </section>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
+
